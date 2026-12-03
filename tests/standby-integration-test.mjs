@@ -35,6 +35,9 @@ try{
  const original=(await state())[id];await post('/standby',{id,enabled:true});
  let s=(await state())[id];assert.equal(s.standby,true);assert.equal(s.status,'respondido');assert.equal(s.at,original.at);
  await stop();await start();assert.equal((await state())[id].standby,true);
+ assert.equal((await state())[id].displayStatus,'nao_confirmado');
+ await post('/standby',{id,enabled:false});await post('/standby',{id,enabled:true});
+ assert.equal((await state())[id].standby,true,'An ended unconfirmed chat remains eligible for Stand-by');
  s=(await event('PreToolUse','child',{subagent:true}))[id];assert.equal(s.standby,true);
  s=(await event('Stop','first'))[id];assert.equal(s.standby,true);
  s=(await event('PostToolUse','second'))[id];assert.equal(s.standby,true);

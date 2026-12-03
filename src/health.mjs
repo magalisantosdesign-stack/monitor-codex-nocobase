@@ -1,6 +1,17 @@
 // Freshness is a display concern. Never fabricate completion or resolve a
 // pending question because its verification expired or a read failed.
 export const CONFIRMATION_TTL=30000;
+export function boardStatus(state,online=true,now=Date.now()){
+ if(state?.standby)return 'stand_by';
+ const at=state?.at;
+ if(Number.isFinite(at)&&at<=now){
+  const last=new Date(at),today=new Date(now);
+  if(last.getFullYear()!==today.getFullYear()||last.getMonth()!==today.getMonth()||last.getDate()!==today.getDate())return 'sem_sinal';
+ }
+ if(state?.status==='respondido'&&!Number.isFinite(at))return 'sem_sinal';
+ if(['processando','aguardando_aprovacao','aguardando_resposta','respondido','interrompido','sem_sinal'].includes(state?.status))return state.status;
+ return 'sem_sinal';
+}
 export function hookConfirmation(previous,next,event,now=Date.now()){
  if(next===previous||event.subagent||['PreCompact','PostCompact'].includes(event.event))return null;
  if(next?.questionPending&&!(event.question&&event.event==='PreToolUse'))return null;

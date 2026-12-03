@@ -153,7 +153,7 @@ const server=http.createServer(async(req,res)=>{
    const code=await serial(async()=>{
     await consume();
     if(!registry.ids.includes(id))return 404;
-    if(input.enabled&&(!canStandby(states[id])||states[id]&&displayState(states[id],health[id]).displayStatus==='nao_confirmado'))return 409;
+    if(input.enabled&&!canStandby(states[id]))return 409;
     const updated={...standby};
     if(input.enabled)updated[id]={at:Date.now(),turnId:states[id]?.turnId||''};else delete updated[id];
     await save('standby.json',updated);standby=updated;return 200;

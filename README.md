@@ -3,7 +3,9 @@
 > [!NOTE]
 > **Versão independente disponível:** conheça o [Monitor Codex Local](https://github.com/magalisantosdesign-stack/monitor-codex-local), que funciona no navegador, com cadastro próprio de tarefas e sem depender de NocoBase, Docker ou extensão. Este repositório mantém a versão integrada ao NocoBase.
 
-Kanban local para acompanhar chats vinculados a tarefas ou projetos: **Processando**, **Aguardando aprovação**, **Aguardando resposta**, **Respondido**, **Interrompido**, **Sem sinal** e **Estado não confirmado**. Oferece Stand-by, atualização automática e suporte aos temas claro e escuro. O estado do chat é independente da situação da tarefa ou projeto.
+Kanban local para acompanhar chats vinculados a tarefas ou projetos: **Processando**, **Aguardando aprovação**, **Aguardando resposta**, **Respondido**, **Interrompido** e **Sem sinal**. Respondido mostra chats com último sinal de hoje; sinais de dias anteriores ficam em Sem sinal, pela data local do computador. Leituras pendentes são identificadas no cartão, sem coluna adicional. Oferece Stand-by, atualização automática e suporte aos temas claro e escuro. O estado do chat é independente da situação da tarefa ou projeto.
+
+O quadro tem altura limitada, rolagem vertical por coluna, cabeçalhos fixos e setas acima dele para navegar horizontalmente, sem precisar descer até o último cartão. A virada do dia muda somente a organização visual; vínculos, histórico, pendências e Stand-by permanecem preservados.
 
 Inclui a página **Tarefas**, com Kanban para cadastrar, consultar e editar o trabalho, mesmo sem chat vinculado. O menu fica na ordem **Tarefas → Monitor Codex → Uso do Codex**. No Monitor, **Cadastrar nova tarefa** abre o cadastro pela lateral. Os dois lugares usam a mesma coleção, sem duplicar tarefas. Também pode integrar coleções que já utiliza no NocoBase.
 

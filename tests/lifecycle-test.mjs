@@ -42,7 +42,9 @@ test('Manual disconnect exits its own process, persists data and can reconnect',
   assert.equal(await(await fetch('http://127.0.0.1:'+sentinelPort)).text(),'unrelated service');
   await start();const resumed=await state();assert.deepEqual(JSON.parse(await readFile(join(base,'linked.json'),'utf8')).ids,[id]);
   assert.equal(resumed.states[id].status,'respondido');
-  await post('/standby',{id,enabled:true},409);
+  assert.equal(resumed.states[id].displayStatus,'nao_confirmado');
+  await post('/standby',{id,enabled:true});
+  assert.equal((await state()).states[id].standby,true,'An ended chat remains eligible after restart');
   const confirmedAt=Date.now();await writeFile(join(base,'events',`${confirmedAt}-00000002.json`),JSON.stringify({sessionId:id,turnId:'confirmed-turn',event:'Stop',at:confirmedAt,subagent:false}));
   await state();await post('/standby',{id,enabled:true});const marker=JSON.parse(await readFile(join(base,'standby.json'),'utf8'));
   await writeFile(join(base,'service.pid'),'123');await shutdown(resumed.instanceId);

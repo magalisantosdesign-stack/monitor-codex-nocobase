@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.12.1 — 2026-12-03
+
+- Colunas com altura limitada, rolagem vertical independente, cabeçalhos fixos e setas para navegação horizontal.
+- Uma única coluna Sem sinal para estados desconhecidos e último sinal de dias anteriores; Respondido exige atividade de hoje, pela data local.
+- Leitura pendente permanece explícita, sem alterar o estado real nem resolver pendências humanas; Stand-by e histórico são preservados.
+- Chats encerrados elegíveis podem entrar em Stand-by sem exigir uma confirmação recente.
+
 ## 0.12.0 — 2026-10-14
 
 - Página Tarefas com Kanban por situação de negócio, busca, filtro por projeto e edição em painel lateral.
